@@ -1,161 +1,166 @@
-# What are the most optimal skills for a data nerd? 🤓
-This project was built for my course, [ChatGPT for Data Analytics](https://www.lukebarousse.com/chatgpt), to uncover the most optimal skills to learn as a data nerd based on real-time data science job posting data.
 
-**Data Source:** [datanerd.tech](https://www.datanerd.tech)
+# **What skills matter most in the data world? **
 
-**AI Note:** This entire project was built using ChatGPT, from generating the code for visualizations to producing the text for this markdown file.
+This project analyzes real job-market data to determine which skills offer the strongest career value for analytics and data roles. Built as part of a learning project, it uses live job listings to evaluate which technologies and tools consistently provide the highest payoff in demand and salary.
 
-## Results
-The most optimal skills were determined by developing a metric, termed "Skill Multiplier", that aggregates both the normalized demand and normalized salary of a given skill for a job title into a single metric.
+**Dataset:** Extracted from [datanerd.tech](https://www.datanerd.tech)
 
-### 🥇: Python and SQL
-When analyzing the 3 most popular jobs in data science, Python and SQL stick out consistently as two of the most optimal skills. (Note: I also analyzed other titles in data science and they had similar trends)
+---
+
+## **Results Overview**
+
+A custom metric called the **"Skill Influence Score"** combines normalized job demand and median salary to quantify how valuable each skill is for specific titles.
+
+### 🥇 Python & SQL Lead Across Roles
+
+Across top job titles in data, these two skills consistently score highest—whether the role is analysis-focused, engineering-driven, or research-oriented.
 
 ![](images/optimal_skills_3.png)
 
-**🔢 Data Analysts:** SQL is a must-have with a median salary of $92,500 and a significant presence in job postings. Python isn't far behind, proving essential in the data toolkit.
+**🔢 Data Analysts:**
+SQL dominates due to constant demand and strong salary benchmarks. Python adds versatility for automation and advanced reporting.
 
-**💻 Data Engineers:** They benefit greatly from Python, with a median salary of $130,000. SQL also plays a pivotal role in this high-demand job title.
+**💻 Data Engineers:**
+Python ranks highest due to its role in pipelines, automation, and system design. SQL remains essential for database interaction.
 
-**🧪 Data Scientists:** Python leads the way with a median salary of $126,500, reflecting its critical role in data modeling and analysis. SQL remains a fundamental skill, underscoring the importance of data manipulation and retrieval.
+**🧪 Data Scientists:**
+Python leads due to ML and modeling workflows, while SQL remains key for data retrieval and preprocessing.
 
-### How this was calculated:
+### **How Scoring Works**
 
-#### Normalized Value Formula
+#### Normalized Metric
 
-The normalized value for each skill within a job title is calculated as:
-
-$$
-\text{Normalized Value} = \frac{\text{Value} - \text{Min Value within Job Title}}{\text{Max Value within Job Title} - \text{Min Value within Job Title}}
-$$
-
-#### Skill Multiplier Formula
-
-The skill multiplier, which combines the normalized skill count and normalized median salary, is calculated as:
+This scales each skill relative to others in the same role:
 
 $$
-\text{Skill Multiplier} = \text{Normalized Skill Count} \times \text{Normalized Median Salary}
+\text{Normalized Score} = \frac{\text{Value} - \text{Min Within Role}}{\text{Max Within Role} - \text{Min Within Role}}
 $$
 
-## 👀 Exploratory Data Analysis
-  
-### Countries  
+#### Skill Influence Score
 
-- The **USA holds the majority** of data job postings, a clear market leader.
-- A noticeable presence in Europe and India, showcasing a **growing global demand**.
-- South America and Africa show **emerging markets**, indicating potential growth areas.
+A combined metric:
 
-The data job market is primarily concentrated in North America, with significant opportunities across Europe and Asia. 📡📈
-![](images/country.png)  
+$$
+\text{Skill Influence Score} = \text{Normalized Demand} \times \text{Normalized Salary}
+$$
 
-### Job Posting Platforms
+---
 
-- **LinkedIn** is the colossus, with the **highest number** of job listings.
-- **BeBee** and **Trabajo.org** show strong presence, possibly indicating niche or regional preferences.
-- **Indeed** and **Recruit.net** are significant players, demonstrating their **global reach**.
+## **👀 Exploratory Insights**
 
-LinkedIn’s dominance suggests it’s a critical platform for job seekers in the data field. 🌐💡
-![](images/platform.png)  
+### 🌍 Regional Distribution
 
-### Job Titles
+* Majority of postings originate from the **US**
+* Europe and India show strong growth
+* South America & Africa are emerging markets
 
-- **Data Analyst** takes the lead, indicating a **high demand** for data processing skills.
-- **Data Engineer** and **Data Scientist** follow, reflecting the industry's need for both infrastructure and analytics expertise.
-- Senior roles like **Senior Data Engineer** and **Senior Data Scientist** suggest a market for experienced professionals.
+![](images/country.png)
 
-The high numbers for foundational roles like Data Analyst and Engineer highlight their importance in the data ecosystem. 🌐🚀
+### 🌐 Platforms Used for Hiring
+
+* **LinkedIn** dominates listings globally
+* **BeBee**, **Trabajo.org**, and others show strong regional traction
+* **Indeed** and **Recruit.net** maintain wide reach
+
+![](images/platform.png)
+
+### 🧾 Job Title Breakdown
+
+* Data Analyst roles appear most frequently
+* Engineering & Science roles follow closely
+* Senior roles exist but with smaller volume
 
 ![](images/job_titles.png)
 
-## 🛠️ Skill Analysis
+---
 
-### Skills
+## **🛠 Skill Landscape**
 
-- **SQL and Python dominate** as essential programming languages.
-- Cloud services are crucial, with **AWS leading** the cloud skillset.
-- **Visualization tools** like Tableau and Power BI are key player tools.
-  
-Programming prowess, cloud fluency, and visualization proficiency are the pillars of today's data field. 🌐🔍
+### Skill Frequency
+
+* Python & SQL remain foundational
+* AWS stands out among cloud tools
+* Tableau & Power BI lead visualization tools
 
 ![](images/skill_count.png)
 
-### Skills vs Titles
+### Skills by Role
 
-- **SQL** is the top skill, crucial across Data Analyst, Data Engineer, and Data Scientist roles.
-- **Python** shows strong demand, especially for Data Scientists, reflecting its versatility in data analysis and machine learning.
-- **R** has a notable presence, particularly in data science positions, indicating its statistical analysis strength.
-- **Tableau** and **Excel** showcase the need for data visualization and spreadsheet skills.
-- **Power BI** is also featured, though less prominently, highlighting its role in business intelligence.
-
-The data underscores the importance of a strong foundation in data querying and programming languages. 🖥️✨
+* SQL spans nearly every data role
+* Python peaks in data science and ML-focused roles
+* R remains relevant especially for research‐heavy positions
+* BI tools matter for business-aligned jobs
 
 ![](images/skills_job_titles.png)
 
-## 💸 Salary Analysis
+---
 
-### Salary Distributions
-- The histogram shows a **bimodal distribution** of yearly salaries, suggesting two common salary ranges or peaks (one for junior roles, another for senior roles)
-- The first peak occurs below **$100,000**, indicating a large number of entry to mid-level positions.
-- The second peak, between **$200,000** and **$300,000**, could represent senior or specialized data roles.
-- There's a long tail extending towards higher salaries, though these cases are less frequent.
+## **💸 Salary Insights**
 
-This visualization highlights the potential for high earnings in the data field, especially with advanced expertise or roles. 🚀💼
+### Salary Distribution
+
+* Two major salary clusters exist: entry-mid and senior roles
+* Higher-end salaries stretch past $200k, though uncommon
+
 ![](images/salary_year.png)
 
-### Missing Salary Data
-- A striking trend: the majority of countries show less than **10%** of job postings include an annual salary in a job postings.
-- Outliers like Brunei and the Bahamas are rare, with Brunei's job postings revealing salary over **30%** of the time and the Bahamas above **25%**.
-- The United States sits just above **5%**, but this still means around **95%** of job listings leave applicants guessing. 🤔💡
+### Salary Transparency
 
-The data speaks volumes about the global opacity in salary information, with most job seekers left in the dark. 📉🌐
+* Most countries list salaries in less than 10% of postings
+* Exceptions include Brunei and Bahamas, where transparency is higher
+* US still exposes salary in only a small fraction of listings
+
 ![](images/salary_null.png)
 
-### Median Salaries for Jobs
+### Salary by Job Title
 
-- **Senior Data Engineer** leads the pack with a median annual salary well above **$14
-0,000**.
-- **Senior Data Scientist** isn't far behind, marking a high value on seniority in data roles.
-- Interesting to note, a **Data Analyst** position shows a noticeably lower median salary compared to engineering roles.
-- **Cloud Engineer** closes the list, hinting at a competitive but slightly lower earning bracket within the tech field.
-
-This bar chart illustrates the premium placed on senior roles and specialized engineering skills in the data job market. 🔝👩‍💻
+* Senior engineering and science roles have the highest medians
+* Analyst roles have lower average compensation
+* Cloud engineering roles trail slightly behind core data science
 
 ![](images/salary_jobs.png)
 
-### Median Salaries for Skills
+### Salary by Skill
 
-- **Spark** and **Java** are at the top, commanding salaries near the **$140,000** mark.
-- **Snowflake** skills also yield a high median salary, despite fewer job postings (3382).
-- **SQL** is a common skill with over **16244 postings**, yet the median salary doesn't top the chart.
-- **Excel** shows the lowest median salary, aligning with its position as a foundational, rather than a specialized, skill.
-
-The bar chart clearly aligns high median salaries with specialized tech skills, showing the market's demand for advanced competencies. 🚀📈
+* Technologies like Spark, Java, and Snowflake command the highest pay
+* High-demand skills like SQL don't always translate to top-tier salary
+* Excel predictably ranks lowest
 
 ![](images/salary_skill.png)
 
-## 🔝📊 Final Results: Optimal Skills for Data Roles 
+---
 
-### Programming Languages 🧠💻
-- **Python**: Dominates as a high-impact skill across nearly all data-centric roles.
-- **SQL**: Consistently important, essential for data manipulation and querying.
-- **Java**: More significant for **Software Engineering** roles; less so for pure data positions.
-- **Scala**: Valuable in Big Data environments, especially for roles involving **Spark**.
+## **🔝📊 Final Takeaways**
 
-### Cloud Technologies ☁️🌐
-- **AWS**: A top skill for **Senior Data Engineers**, reflecting the cloud's dominance in the industry.
-- **Azure**: Important for **Software Engineers** and **Cloud Engineers**, showing a trend towards multi-cloud expertise.
-- **Snowflake**: Notable for data roles, aligning with the rise of cloud data platforms.
+### Programming Skills
 
-### Visualization Tools 📊✨
-- **Tableau**: A key skill for **Data Scientists** and **Senior Data Analysts**, indicating the importance of data storytelling and business intelligence.
-- **Power BI**: More specific to **Senior Data Analysts**, suggesting a niche for business-focused analysis within certain sectors.
+* **Python**: Most versatile and high-impact across domains
+* **SQL**: Non-negotiable for nearly every data workflow
+* **Java / Scala**: Strong for distributed systems & big data
 
-### Spreadsheet and Data Processing 📑🔢
-- **Excel**: Still relevant, especially for **Business Analysts**, signifying that traditional spreadsheet skills retain their value in the job market.
-- **Pandas**: Mentioned for **Data Scientists**, underlining Python's ecosystem for data manipulation as a critical skill.
+### Cloud Skills
 
-Overall, the trend suggests a high value placed on versatile programming skills, proficiency in major cloud services, ability to use advanced visualization tools for insights, and a blend of traditional and modern data processing abilities. Each role requires a unique combination of these skills to meet industry demands and maximize salary potential. 🌟📋
+* **AWS** heavily aligned with engineering roles
+* **Azure** favored by enterprises & software roles
+* **Snowflake** rising rapidly for cloud analytics
+
+### Visualization Skills
+
+* **Tableau** widely used for storytelling & dashboards
+* **Power BI** more common in business & consulting work
+
+### Data Tools
+
+* **Excel** still valuable for business analysis
+* **Pandas** central to Python workflows
 
 ![](images/skill_mult.png)
 
-Data Source: [datanerd.tech](https://www.datanerd.tech)
+---
+
+📌 *Overall trend:* The strongest career advantage comes from pairing core programming skills (Python + SQL) with cloud expertise and visualization tools, while niche big-data technologies provide higher salary ceilings.
+
+**Source:** [datanerd.tech](https://www.datanerd.tech)
+
+---
+
