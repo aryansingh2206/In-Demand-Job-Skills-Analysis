@@ -1,5 +1,5 @@
 
-# **What skills matter most in the data world? **
+# What skills matter most in the data world? 
 
 This project analyzes real job-market data to determine which skills offer the strongest career value for analytics and data roles. Built as part of a learning project, it uses live job listings to evaluate which technologies and tools consistently provide the highest payoff in demand and salary.
 
